@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model CityWeather {
+    id Int @id @default(autoincrement())
+    city String
+    temp Float
+    createdAt DateTime @default(now())
+
+    @@map("cityweather")
+}
